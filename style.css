@@ -1,0 +1,465 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background:#050505;
+  font-family:Arial, Helvetica, sans-serif;
+  transition:1.2s;
+  position:relative;
+}
+
+
+.room{
+  width:100%;
+  height:100vh;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 8%;
+  position:relative;
+  z-index:5;
+}
+
+
+
+.noise{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:url("https://www.transparenttextures.com/patterns/asfalt-dark.png");
+  opacity:0.18;
+  z-index:1;
+}
+
+
+
+.light{
+  position:absolute;
+  top:-10%;
+  left:50%;
+  transform:translateX(-50%);
+  width:700px;
+  height:700px;
+  border-radius:50%;
+  background:radial-gradient(
+    circle,
+    rgba(255,240,180,0.9) 0%,
+    rgba(255,220,120,0.3) 30%,
+    rgba(255,255,255,0) 70%
+  );
+
+  opacity:0;
+  filter:blur(40px);
+  transition:1.5s;
+  pointer-events:none;
+  z-index:2;
+}
+
+
+
+.lamp-area{
+  position:relative;
+  width:20%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+}
+
+.wire{
+  width:10px;
+  height:250px;
+  background:#333;
+}
+
+.lamp{
+  position:absolute;
+  top:240px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.lamp-top{
+  width:170px;
+  height:90px;
+  background:#151515;
+  border-radius:100px 100px 30px 30px;
+  position:relative;
+  z-index:3;
+  transition:1s;
+}
+
+.bulb{
+  width:45px;
+  height:55px;
+  border-radius:50%;
+  background:#222;
+  margin-top:-10px;
+  transition:1s;
+  box-shadow:none;
+}
+
+
+
+.content{
+  width:45%;
+  z-index:10;
+  position:relative;
+}
+
+.mini-title{
+  color:#8f8f8f;
+  letter-spacing:5px;
+  margin-bottom:25px;
+  font-size:13px;
+}
+
+.content h1{
+  font-size:60px;
+  line-height:0.95;
+  color:white;
+  transition:1s;
+  transform:translateY(40px);
+  opacity:0;
+  animation:heroReveal 1.5s forwards;
+}
+
+.description{
+  margin-top:30px;
+  color:#8f8f8f;
+  font-size:20px;
+  width:70%;
+  line-height:1.8;
+  opacity:0;
+  transform:translateY(30px);
+  animation:heroReveal 1.5s forwards 0.4s;
+}
+
+
+
+button{
+  margin-top:45px;
+  padding:18px 45px;
+  border:none;
+  background:white;
+  color:black;
+  font-size:15px;
+  letter-spacing:2px;
+  cursor:pointer;
+  transition:0.5s;
+  position:relative;
+  overflow:hidden;
+  border-radius: 50px;
+}
+
+button:hover{
+  transform:translateY(-8px) scale(1.03);
+}
+
+button::before{
+  content:"";
+  position:absolute;
+  width:0%;
+  height:100%;
+  top:0;
+  left:0;
+  background:#aa850d;
+  transition:0.5s;
+  z-index:-1;
+}
+
+button:hover::before{
+  width:100%;
+}
+
+
+
+body.active{
+  background:#0f0f0f;
+}
+
+body.active .light{
+  opacity:1;
+}
+
+body.active .bulb{
+  background:#ffe08a;
+
+  box-shadow:
+  0 0 20px #ffe08a,
+  0 0 40px #ffe08a,
+  0 0 80px #ffe08a,
+  0 0 150px #ffe08a;
+}
+
+body.active .lamp-top{
+  background:#222;
+}
+
+body.active h1{
+  color:#fff5cc;
+}
+
+body.active .description{
+  color:#d7d0b4;
+}
+
+
+
+.particles{
+  position:absolute;
+  width:100%;
+  height:100%;
+  z-index:3;
+  overflow:hidden;
+}
+
+.particles::before,
+.particles::after{
+  content:"";
+  position:absolute;
+  width:200%;
+  height:200%;
+  background-image:
+  radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+
+  background-size:70px 70px;
+
+  animation:moveParticles 20s linear infinite;
+}
+
+.particles::after{
+  animation-duration:35s;
+  opacity:0.4;
+}
+
+
+
+@keyframes heroReveal{
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+@keyframes moveParticles{
+
+  from{
+    transform:translateY(0);
+  }
+
+  to{
+    transform:translateY(-200px);
+  }
+
+}
+
+/* responsive...,.. */
+
+@media(max-width:950px){
+
+  .room{
+    flex-direction:column;
+    justify-content:center;
+    text-align:center;
+  }
+
+  .lamp-area{
+    width:100%;
+    height:300px;
+  }
+
+  .content{
+    width:100%;
+  }
+
+  .content h1{
+    font-size:65px;
+  }
+
+  .description{
+    width:100%;
+  }
+
+}
+
+
+/* Fan */
+
+.fan{
+  position:absolute;
+  top:450px;  
+  right:50px; 
+
+  width:220px;
+  height:220px;
+
+  border-radius:50%;
+
+  animation:spin 0.7s linear infinite;
+
+  opacity:0.15;
+
+  transition:1s;
+}
+
+
+
+body.active .fan{
+  opacity:1;
+}
+
+
+
+.fan-center{
+  position:absolute;
+
+  width:45px;
+  height:45px;
+
+  background:#999;
+
+  border-radius:50%;
+
+  top:50%;
+  left:50%;
+
+  transform:translate(-50%, -50%);
+
+  z-index:5;
+}
+
+
+
+.blade{
+  position:absolute;
+
+  width:120px;
+  height:45px;
+
+  background:linear-gradient(
+    to right,
+    #444,
+    #888
+  );
+
+  border-radius:100px;
+
+  top:50%;
+  left:50%;
+
+  transform-origin:left center;
+}
+
+
+
+.blade1{
+  transform:translateY(-50%) rotate(0deg);
+}
+
+.blade2{
+  transform:translateY(-50%) rotate(120deg);
+}
+
+.blade3{
+  transform:translateY(-50%) rotate(240deg);
+}
+
+
+
+@keyframes spin{
+
+  from{
+    transform:rotate(0deg);
+  }
+
+  to{
+    transform:rotate(360deg);
+  }
+
+}
+
+
+
+
+
+
+.energy-orb{
+
+  position:absolute;
+
+  right:120px;
+  top:50%;
+
+  transform:translateY(-50%);
+
+  width:280px;
+  height:280px;
+
+  border-radius:50%;
+
+  background:
+  radial-gradient(
+    circle,
+    rgb(250, 2, 2),
+    rgba(240, 224, 2, 0.5),
+    transparent
+  );
+
+  filter:blur(2px);
+
+  opacity:0.4;
+
+  animation:
+  orbFloat 2s ease-in-out infinite,
+  orbPulse 5s ease-in-out infinite;
+
+}
+
+
+
+@keyframes orbFloat{
+
+  0%{
+    transform:translateY(-50%) translateX(0px);
+  }
+
+  50%{
+    transform:translateY(-55%) translateX(-20px);
+  }
+
+  100%{
+    transform:translateY(-50%) translateX(0px);
+  }
+
+}
+
+
+
+@keyframes orbPulse{
+
+  0%{
+    scale:1;
+    opacity:0.3;
+  }
+
+  50%{
+    scale:1.15;
+    opacity:0.7;
+  }
+
+  100%{
+    scale:1;
+    opacity:0.3;
+  }
+
+}
+
+
